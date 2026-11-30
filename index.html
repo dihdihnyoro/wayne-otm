@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAYNE OTM — Developer</title>
-<meta name="description" content="Wayne OTM — Developer focused on AI, web projects and building useful things.">
+<title>WAYNE OTM</title>
+<meta name="description" content="Wayne OTM. Developer focused on AI and web projects.">
 
 <style>
 * {
@@ -14,175 +14,390 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: #080808;
+  background: #050505;
   color: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 9%;
-  border-bottom: 1px solid #202020;
+:root {
+  --purple: #8b2cff;
+  --muted: #92929c;
+  --border: #24212b;
 }
 
-.logo {
-  font-size: 17px;
+nav {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #050505;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+}
+
+.brand-mark {
+  color: var(--purple);
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.brand span {
+  color: var(--purple);
+}
+
+nav .links {
+  display: flex;
+  gap: 30px;
 }
 
 nav a {
-  color: #999;
+  color: #aaa;
   text-decoration: none;
-  margin-left: 25px;
   font-size: 13px;
+  transition: .2s;
 }
 
-nav a:hover, .socials a:hover {
+nav a:hover {
   color: white;
 }
 
 .hero {
-  min-height: 82vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 100px 12%;
+  min-height: 440px;
+  padding: 100px 7%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    linear-gradient(rgba(5,5,5,.8), rgba(5,5,5,.9)),
+    radial-gradient(ellipse at 85% 80%, #351064 0%, transparent 50%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border: 1px solid #45206b;
+  border-radius: 50%;
+  right: -200px;
+  top: 40px;
+  box-shadow: 0 0 80px #31065c;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid #7020c9;
+  border-radius: 50%;
+  right: -150px;
+  top: 100px;
+  box-shadow: inset 0 0 60px #260047;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
 }
 
 .tag {
-  color: #888;
+  display: inline-block;
+  color: #bbb;
   font-size: 11px;
   letter-spacing: 4px;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--purple);
+  border-radius: 50%;
+  margin-right: 12px;
+  box-shadow: 0 0 15px var(--purple);
 }
 
 h1 {
-  font-size: clamp(65px, 12vw, 130px);
-  letter-spacing: -8px;
-  line-height: .88;
+  font-size: clamp(55px, 9vw, 110px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  line-height: .95;
 }
 
-h1 span { color: #666; }
+h1 span {
+  color: var(--purple);
+}
 
-.description {
-  color: #999;
-  max-width: 470px;
-  line-height: 1.8;
-  margin-top: 30px;
-  font-size: 15px;
+.hero p {
+  color: #aaa;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 25px;
+  max-width: 440px;
 }
 
 .button {
   display: inline-block;
-  width: fit-content;
-  margin-top: 35px;
-  padding: 15px 23px;
-  border: 1px solid #444;
+  margin-top: 30px;
+  padding: 14px 25px;
+  border: 1px solid var(--purple);
+  border-radius: 30px;
   color: white;
   text-decoration: none;
   font-size: 12px;
-  letter-spacing: 1px;
-  transition: .2s;
+  font-weight: bold;
+  transition: .25s;
 }
 
 .button:hover {
-  background: white;
-  color: black;
+  background: var(--purple);
+  box-shadow: 0 0 25px #6b20bb66;
 }
 
 section {
-  padding: 90px 12%;
-  border-top: 1px solid #202020;
+  padding: 75px 7%;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-label {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 35px;
+  letter-spacing: -1px;
+  margin-bottom: 25px;
+}
+
+h2 span {
+  color: var(--purple);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-text {
+  color: #999;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 550px;
+}
+
+.skills {
+  border-left: 1px solid #333;
+  padding-left: 45px;
+}
+
+.skills-title {
   color: #777;
   font-size: 11px;
   letter-spacing: 3px;
   margin-bottom: 20px;
 }
 
-h2 {
-  font-size: 36px;
-  margin-bottom: 25px;
-}
-
-.about-text {
-  max-width: 550px;
-  color: #999;
-  line-height: 1.9;
-}
-
-.project {
-  max-width: 650px;
-  padding: 30px;
-  border: 1px solid #292929;
-  transition: .2s;
-}
-
-.project:hover { border-color: #777; }
-
-.project-top {
+.skill-list {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  padding: 10px 16px;
+  border: 1px solid #30283b;
+  border-radius: 25px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  border: 1px solid #332440;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #100b17, #070707);
+  transition: .25s;
+}
+
+.project-card:hover {
+  border-color: var(--purple);
+  box-shadow: 0 0 25px #5c168522;
+}
+
+.project-logo {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #54218b;
+  border-radius: 15px;
+  color: var(--purple);
+  font-size: 45px;
+  font-weight: 900;
+  font-style: italic;
+  box-shadow: 0 0 20px #6b20bb22;
+}
+
+.project-info {
+  flex: 1;
+}
+
+.project-heading {
+  display: flex;
+  align-items: center;
   gap: 15px;
   flex-wrap: wrap;
 }
 
-.project h3 { font-size: 23px; }
-
-.status {
-  color: #aaa;
-  border: 1px solid #444;
-  padding: 6px 10px;
-  font-size: 10px;
-  letter-spacing: 1px;
+.project-heading h3 {
+  font-size: 22px;
 }
 
-.project p {
+.status {
+  color: #c18aff;
+  border: 1px solid #7b35b8;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+.project-info p {
   color: #999;
-  line-height: 1.8;
-  margin-top: 17px;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+  max-width: 500px;
+}
+
+.project-arrow {
+  color: white;
+  font-size: 25px;
+  text-decoration: none;
+  padding: 10px;
 }
 
 .socials {
   display: flex;
-  gap: 25px;
-  margin-top: 25px;
+  gap: 20px;
   flex-wrap: wrap;
+  margin-top: 25px;
 }
 
 .socials a {
   color: #aaa;
   text-decoration: none;
-  font-size: 14px;
+  padding: 13px 20px;
+  border: 1px solid #29232f;
+  border-radius: 30px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.socials a:hover {
+  color: white;
+  border-color: var(--purple);
 }
 
 footer {
-  padding: 30px 9%;
-  border-top: 1px solid #202020;
-  color: #666;
-  font-size: 12px;
+  padding: 25px 7%;
   display: flex;
   justify-content: space-between;
+  gap: 15px;
   flex-wrap: wrap;
-  gap: 12px;
+  color: #666;
+  font-size: 11px;
 }
 
-@media(max-width: 600px) {
-  nav { padding: 22px 6%; }
-  nav a { margin-left: 12px; font-size: 11px; }
-  .hero { padding: 90px 7%; }
-  h1 { letter-spacing: -5px; }
-  section { padding: 70px 7%; }
-  footer { padding: 25px 7%; }
+@media (max-width: 700px) {
+  nav {
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    font-size: 28px;
+  }
+
+  nav .links {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 90px 6%;
+  }
+
+  h1 {
+    letter-spacing: -4px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .skills {
+    border-left: none;
+    border-top: 1px solid #333;
+    padding: 25px 0 0;
+  }
+
+  .project-card {
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .project-logo {
+    width: 60px;
+    height: 60px;
+    font-size: 32px;
+  }
+
+  .project-heading h3 {
+    font-size: 18px;
+  }
+
+  .project-arrow {
+    display: none;
+  }
 }
 </style>
 </head>
@@ -190,66 +405,100 @@ footer {
 <body>
 
 <nav>
-  <div class="logo">WAYNE OTM.</div>
-  <div>
+  <div class="brand">
+    <div class="brand-mark">W</div>
+    <div>WAYNE <span>OTM.</span></div>
+  </div>
+
+  <div class="links">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
-    <a href="#connect">Links</a>
+    <a href="#links">Links</a>
   </div>
 </nav>
 
 <main>
   <div class="hero">
-    <div class="tag">INDEPENDENT DEVELOPER</div>
-    <h1>WAYNE<br><span>OTM.</span></h1>
-    <p class="description">
-      Developer focused on AI, web projects and building useful things.
-    </p>
-    <a href="#projects" class="button">VIEW PROJECTS ↗</a>
+    <div class="hero-content">
+      <div class="tag">INDEPENDENT DEVELOPER</div>
+      <h1>WAYNE <span>OTM</span></h1>
+      <p>
+        Developer focused on AI, web projects
+        and building useful things.
+      </p>
+      <a href="#projects" class="button">VIEW PROJECTS ↗</a>
+    </div>
   </div>
 
   <section id="about">
     <div class="section-label">01 / ABOUT</div>
-    <h2>A little about me.</h2>
-    <p class="about-text">
-      I'm Wayne OTM, an independent developer interested in artificial
-      intelligence, web development and software. I build projects,
-      experiment with ideas and keep learning along the way.
-    </p>
+
+    <div class="about-grid">
+      <div>
+        <h2>A little about <span>me.</span></h2>
+        <p class="about-text">
+          I'm Wayne OTM, an independent developer interested
+          in artificial intelligence, web development and software.
+          I build projects, experiment with ideas and keep learning.
+        </p>
+      </div>
+
+      <div class="skills">
+        <div class="skills-title">CURRENT FOCUS</div>
+        <div class="skill-list">
+          <div class="skill">Web Development</div>
+          <div class="skill">AI Projects</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">Learning & Building</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="projects">
     <div class="section-label">02 / PROJECTS</div>
-    <h2>Selected work.</h2>
+    <h2>Selected <span>work.</span></h2>
 
-    <div class="project">
-      <div class="project-top">
-        <h3>NEXA AI</h3>
-        <span class="status">IN DEVELOPMENT</span>
+    <div class="project-card">
+      <div class="project-logo">N</div>
+
+      <div class="project-info">
+        <div class="project-heading">
+          <h3>NEXA AI</h3>
+          <div class="status">IN DEVELOPMENT</div>
+        </div>
+
+        <p>
+          An AI assistant project focused on creating
+          a simple and useful AI experience.
+        </p>
       </div>
-      <p>
-        An AI assistant project focused on creating a simple,
-        useful and accessible AI experience.
-      </p>
     </div>
   </section>
 
-  <section id="connect">
-    <div class="section-label">03 / FIND ME</div>
-    <h2>Elsewhere.</h2>
+  <section id="links">
+    <div class="section-label">03 / LINKS</div>
+    <h2>Find me <span>online.</span></h2>
     <p class="about-text">
       Follow my work and check out what I'm building.
     </p>
 
     <div class="socials">
-      <a href="https://github.com/dihdihnyoro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://instagram.com/lil._ayne" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://github.com/dihdihnyoro"
+         target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+
+      <a href="https://instagram.com/lil._ayne"
+         target="_blank" rel="noopener noreferrer">
+        Instagram ↗
+      </a>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>© 2026 WAYNE OTM.</span> credits to ROBBIEJR FOR BIRO
+  <span>© 2026 WAYNE OTM.</span> CREDITS TO ROBBIEJR
   <span>Independent Developer</span>
 </footer>
 
