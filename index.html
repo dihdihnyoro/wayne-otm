@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAYNE OTM | Developer</title>
+<title>WAYNE OTM — Developer</title>
+<meta name="description" content="Wayne OTM — Developer focused on AI, web projects and building useful things.">
 
 <style>
 * {
@@ -12,21 +14,25 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   background: #080808;
-  color: white;
+  color: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
 nav {
   display: flex;
   justify-content: space-between;
-  padding: 28px 8%;
-  border-bottom: 1px solid #222;
+  align-items: center;
+  padding: 25px 9%;
+  border-bottom: 1px solid #202020;
 }
 
 .logo {
-  font-weight: bold;
+  font-size: 17px;
+  font-weight: 800;
   letter-spacing: 2px;
 }
 
@@ -34,50 +40,55 @@ nav a {
   color: #999;
   text-decoration: none;
   margin-left: 25px;
-  font-size: 14px;
+  font-size: 13px;
+}
+
+nav a:hover, .socials a:hover {
+  color: white;
 }
 
 .hero {
-  min-height: 85vh;
+  min-height: 82vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 8%;
+  padding: 100px 12%;
 }
 
 .tag {
   color: #888;
+  font-size: 11px;
   letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 h1 {
-  font-size: clamp(55px, 10vw, 120px);
-  letter-spacing: -7px;
-  line-height: 0.95;
+  font-size: clamp(65px, 12vw, 130px);
+  letter-spacing: -8px;
+  line-height: .88;
 }
 
-h1 span {
-  color: #777;
-}
+h1 span { color: #666; }
 
 .description {
   color: #999;
-  max-width: 450px;
+  max-width: 470px;
   line-height: 1.8;
   margin-top: 30px;
+  font-size: 15px;
 }
 
 .button {
   display: inline-block;
+  width: fit-content;
   margin-top: 35px;
-  padding: 15px 25px;
-  border: 1px solid #555;
+  padding: 15px 23px;
+  border: 1px solid #444;
   color: white;
   text-decoration: none;
-  width: fit-content;
-  transition: 0.3s;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .2s;
 }
 
 .button:hover {
@@ -86,37 +97,92 @@ h1 span {
 }
 
 section {
-  padding: 80px 8%;
-  border-top: 1px solid #222;
+  padding: 90px 12%;
+  border-top: 1px solid #202020;
+}
+
+.section-label {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
 }
 
 h2 {
-  font-size: 35px;
+  font-size: 36px;
   margin-bottom: 25px;
 }
 
-.project {
-  border: 1px solid #292929;
-  padding: 30px;
-  max-width: 600px;
-  transition: 0.3s;
+.about-text {
+  max-width: 550px;
+  color: #999;
+  line-height: 1.9;
 }
 
-.project:hover {
-  border-color: #888;
+.project {
+  max-width: 650px;
+  padding: 30px;
+  border: 1px solid #292929;
+  transition: .2s;
+}
+
+.project:hover { border-color: #777; }
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.project h3 { font-size: 23px; }
+
+.status {
+  color: #aaa;
+  border: 1px solid #444;
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .project p {
   color: #999;
-  margin-top: 12px;
-  line-height: 1.6;
+  line-height: 1.8;
+  margin-top: 17px;
+  font-size: 14px;
+}
+
+.socials {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.socials a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
 }
 
 footer {
-  padding: 30px 8%;
+  padding: 30px 9%;
+  border-top: 1px solid #202020;
   color: #666;
-  border-top: 1px solid #222;
-  font-size: 13px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media(max-width: 600px) {
+  nav { padding: 22px 6%; }
+  nav a { margin-left: 12px; font-size: 11px; }
+  .hero { padding: 90px 7%; }
+  h1 { letter-spacing: -5px; }
+  section { padding: 70px 7%; }
+  footer { padding: 25px 7%; }
 }
 </style>
 </head>
@@ -128,46 +194,63 @@ footer {
   <div>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#connect">Links</a>
   </div>
 </nav>
 
-<div class="hero">
-  <div class="tag">INDEPENDENT DEVELOPER</div>
-  <h1>WAYNE<br><span>OTM.</span></h1>
-  <p class="description">
-    Building AI experiences, digital products and technology.
-    Just getting started.
-  </p>
-  <a href="#projects" class="button">EXPLORE MY WORK ↗</a>
-</div>
-
-<section id="about">
-  <h2>About me.</h2>
-  <p class="description">
-    I'm Wayne OTM, an independent developer exploring AI,
-    software and web development.
-  </p>
-</section>
-
-<section id="projects">
-  <h2>Selected work.</h2>
-
-  <div class="project">
-    <h3>NEXA AI</h3>
-    <p>An AI assistant project built to explore the future of intelligent tools.</p>
+<main>
+  <div class="hero">
+    <div class="tag">INDEPENDENT DEVELOPER</div>
+    <h1>WAYNE<br><span>OTM.</span></h1>
+    <p class="description">
+      Developer focused on AI, web projects and building useful things.
+    </p>
+    <a href="#projects" class="button">VIEW PROJECTS ↗</a>
   </div>
-</section>
 
-<section id="contact">
-  <h2>Let's connect.</h2>
-  <p class="description">
-  GitHub: <a href="https://github.com/dihdihnyoro" target="_blank" style="color:white;">@dihdihnyoro</a>
-</p>
-</section>
+  <section id="about">
+    <div class="section-label">01 / ABOUT</div>
+    <h2>A little about me.</h2>
+    <p class="about-text">
+      I'm Wayne OTM, an independent developer interested in artificial
+      intelligence, web development and software. I build projects,
+      experiment with ideas and keep learning along the way.
+    </p>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">02 / PROJECTS</div>
+    <h2>Selected work.</h2>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>NEXA AI</h3>
+        <span class="status">IN DEVELOPMENT</span>
+      </div>
+      <p>
+        An AI assistant project focused on creating a simple,
+        useful and accessible AI experience.
+      </p>
+    </div>
+  </section>
+
+  <section id="connect">
+    <div class="section-label">03 / FIND ME</div>
+    <h2>Elsewhere.</h2>
+    <p class="about-text">
+      Follow my work and check out what I'm building.
+    </p>
+
+    <div class="socials">
+      <a href="https://github.com/dihdihnyoro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://instagram.com/lil._ayne" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </section>
+</main>
 
 <footer>
-  © 2026 WAYNE OTM. BUILT INDEPENDENTLY.credits to ROBBIEJR
+  <span>© 2026 WAYNE OTM.</span> credits to ROBBIEJR FOR BIRO
+  <span>Independent Developer</span>
 </footer>
 
 </body>
